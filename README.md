@@ -1,1 +1,76 @@
-Heart Guard: AI-Driven Cardiovascular Diagnostic Assistant1. Project OverviewHeart Guard is an intelligent web-based diagnostic agent designed for the early detection and management of cardiovascular disease (CVD) risks. The application bridges the "information gap" between abstract clinical metrics and patient understanding by providing a user-friendly conversational interface. It utilizes high-performance machine learning (ML) models to analyze 13 key clinical features and provide an immediate, probability-based risk score.2. Key FeaturesConversational Chatbot Interface: Guides users through 13 clinical questions one step at a time to reduce cognitive load and user anxiety.Dual-Algorithm Engine: Employs both Support Vector Machine (SVM) and Multi-Layer Perceptron (MLP) models for reliable risk classification.Real-time Data Preprocessing: Uses a StandardScaler to normalize input features like cholesterol and blood pressure for mathematical accuracy.Secure History Tracking: Features a secure login portal and persistent storage to allow users to monitor their diagnostic history over time.3. Tech StackBackend: Python 3.x Web Framework: Flask (Micro-framework) Machine Learning: Scikit-Learn Model Serialization: Joblib Database: SQLite with SQLAlchemy ORM Frontend: HTML5, CSS3 (Bootstrap 5), and JavaScript (ES6+) 4. System ArchitectureThe project follows a Model-View-Controller (MVC) pattern within a Client-Server Architecture.Frontend (View): Manages conversational states and communicates with the backend via asynchronous JavaScript Fetch API.Backend (Controller): Handles routing, data validation, and connects the UI to the intelligence layer.Intelligence Layer (Model): Pre-trained SVM and MLP models process clinical features to identify risk categories (Healthy vs. Heart Disease).5. Clinical Features AnalyzedThe models evaluate 13 specific parameters established by clinical standards:Age and Sex Chest Pain Type (cp) Resting Blood Pressure (trestbps) Serum Cholesterol (chol) Fasting Blood Sugar (fbs) Resting ECG Results (restecg) Max Heart Rate (thalach) Exercise Induced Angina (exang) ST Depression (oldpeak) Slope of Peak Exercise ST Segment Number of Major Vessels (ca) Thalassemia (thal) 6. Implementation HighlightsAsynchronous Data Collection: JavaScript is used to send data as a POST request to the /predict endpoint without page refreshes.Model Serialization: Trained models are stored as .pkl files and loaded in real-time during inference.Security: Passwords are encrypted using generate_password_hash to meet professional safety standards.7. MethodologyThe development utilized a Hybrid Waterfall-Agile approach. Waterfall planning provided stability for clinical data requirements, while Agile iterations allowed for the continuous refinement of the User Experience (UX) and conversational logic.Author: MD Tayeafur Rahman Salman Supervisor: Yerashenia, Natalia Institution: University of Westminster
+# Heart Guard — AI-Driven Cardiovascular Risk Assistant
+
+Final-year project: a Flask web application that estimates cardiovascular disease risk from 13 clinical features using machine-learning models trained on the UCI Cleveland Heart Disease dataset. A conversational chatbot collects the clinical answers one question at a time, and registered users can view their prediction history.
+
+> **Disclaimer:** This is an educational final-year project, not a medical device. Its output is a statistical estimate from a public dataset and must not be used for diagnosis or treatment decisions. Always consult a qualified clinician.
+
+## Features
+
+- Conversational chatbot that asks the 13 clinical questions step by step
+- Three trained models compared during development — Random Forest, Support Vector Machine (SVM) and a Multi-Layer Perceptron (MLP) neural network — with feature scaling via `StandardScaler`
+- Probability-based risk result page
+- User registration and login with hashed passwords (Werkzeug)
+- Prediction history, profile and settings pages per user
+- SQLite database via SQLAlchemy
+
+## Clinical Features Used
+
+Age, sex, chest pain type (`cp`), resting blood pressure (`trestbps`), serum cholesterol (`chol`), fasting blood sugar (`fbs`), resting ECG (`restecg`), maximum heart rate (`thalach`), exercise-induced angina (`exang`), ST depression (`oldpeak`), ST slope (`slope`), number of major vessels (`ca`) and thalassemia (`thal`).
+
+## Tech Stack
+
+- **Backend:** Python, Flask, Flask-SQLAlchemy, Werkzeug
+- **Machine learning:** scikit-learn, pandas, NumPy, joblib
+- **Database:** SQLite
+- **Frontend:** HTML5, CSS3, JavaScript
+
+## How to Run
+
+> Note: this repository currently contains the trained model files (`.pkl`) alongside the application code. A clean `requirements.txt` and template folder layout are recommended before deployment — see *Known Limitations*.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/TRS-Salman/FYP2026.git
+   cd FYP2026
+   ```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   # Windows: venv\Scripts\activate
+   # macOS/Linux: source venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install flask flask-sqlalchemy scikit-learn pandas numpy joblib
+   ```
+4. (Optional) Retrain the models from the UCI dataset:
+   ```bash
+   python train_models.py
+   ```
+5. Run the app:
+   ```bash
+   python app.py
+   ```
+   Then open the local address printed in the terminal (by default `http://127.0.0.1:5000`).
+
+## Project Structure
+
+```text
+FYP2026/
+├── app.py               # Flask routes, auth, chatbot and prediction logic
+├── train_models.py      # Trains RF / SVM / MLP models on the UCI Cleveland dataset
+├── *.pkl                # Serialised trained models and scaler
+├── *.html               # Page templates (login, register, predict, results, history…)
+├── heart_disease.db     # SQLite database
+└── README.md
+```
+
+## Known Limitations
+
+- Educational prototype only; not clinically validated.
+- The repository includes local virtual-environment files and a `.env` file from development. These should be removed from version control, secrets rotated if real, and covered by `.gitignore` before any public deployment.
+- Flask secret key and configuration should move to environment variables for production.
+
+## Author
+
+Md Tayeafur Rahman Salman — [GitHub](https://github.com/TRS-Salman)
